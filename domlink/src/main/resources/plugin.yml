@@ -1,0 +1,30 @@
+name: DomLink
+version: 1.0.0
+main: domlink.DomLinkPlugin
+api-version: '1.21'
+author: Nyapico_
+description: Minecraft UUID と Discord アカウントの任意の紐付けを共有 DB で管理。
+commands:
+  link:
+    description: Discord の紐付けコード発行・状態確認
+    usage: /link [status]
+    permission: domlink.link
+  unlink:
+    description: 自分の Discord 紐付けを解除
+    usage: /unlink [confirm]
+    permission: domlink.link
+  whois:
+    description: Discord 紐付けの検索
+    usage: /whois <MCID> または /whois discord <ID>
+    permission: domlink.admin
+  domlink:
+    description: 紐付け管理・SRPG 取込・設定の再読込
+    usage: /domlink <unlink|import-srpg|reload>
+    permission: domlink.admin
+permissions:
+  domlink.link:
+    description: 自分の Discord 紐付けを操作
+    default: true
+  domlink.admin:
+    description: 紐付け検索と管理
+    default: op

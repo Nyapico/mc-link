@@ -1,0 +1,29 @@
+# 資格情報・Bot の秘密鍵の実値はこの同梱ファイルに書かない。
+database:
+  host: localhost
+  port: 3306
+  database: minecraft
+  username: ''
+  password: ''
+  useSSL: false
+  allowPublicKeyRetrieval: true
+  characterEncoding: UTF-8
+  serverTimezone: Asia/Tokyo
+  pool-size: 8
+requests:
+  # UTF-8 で32バイト以上。Bot の DOMLINK_BOT_SECRET と同じ値。
+  # 空または短すぎると依頼表の処理を停止する。
+  bot-secret: ''
+  poll-ticks: 20
+code:
+  length: 8
+  ttl-minutes: 10
+messages:
+  code: 'Discord で /link {code}（{minutes}分以内）を実行してください。コードはクリックでコピーできます。'
+  linked: 'Discord（{name}）と紐付いています。'
+  notified: 'Discord（{name}）と紐付けました。'
+  none: 'Discord の紐付けはありません。'
+  unlink-confirm: '解除するには30秒以内に /unlink confirm を実行してください。'
+  unlinked: 'Discord の紐付けを解除しました。'
+  reloaded: '設定を読み直しました（DB 接続設定は再起動後に適用）。'
+  error: '処理に失敗しました。時間をおいて再試行してください。'
